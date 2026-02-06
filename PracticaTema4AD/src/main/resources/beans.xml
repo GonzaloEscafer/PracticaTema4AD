@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="inquilino1" class="Persona">
+        <property name="nombre" value="Juan Pérez" />
+    </bean>
+    <bean id="inquilino2" class="Persona">
+        <property name="nombre" value="Pepe Pepín" />
+    </bean>
+
+    <bean id="propietarioBean" class="Persona">
+        <property name="nombre" value="Gonzalo Escañuela" />
+    </bean>
+
+    <bean id="habitacion1" class="Habitacion">
+        <property name="nombreHabitacion" value="Dormitorio" />
+        <property name="pisoHabitacion" value="1" />
+        <property name="tieneVentana" value="true" />
+        <property name="persona" ref="inquilino1" />
+    </bean>
+
+    <bean id="habitacion2" class="Habitacion">
+        <property name="nombreHabitacion" value="Sótano" />
+        <property name="pisoHabitacion" value="-1" />
+        <property name="tieneVentana" value="false" />
+        <property name="persona" ref="inquilino2" />
+    </bean>
+
+    <bean id="miCasa" class="Casa">
+        <property name="nombreCasa" value="McMansión" />
+        <property name="propietario" ref="propietarioBean" />
+        <property name="habitaciones">
+            <list>
+                <ref bean="habitacion1" />
+                <ref bean="habitacion2" />
+            </list>
+        </property>
+    </bean>
+
+</beans>
